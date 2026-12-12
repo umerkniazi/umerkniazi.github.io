@@ -6,12 +6,8 @@ interface Props {
   description: string;
   stack?: string[];
   outcome?: string[];
-  demoUrl?: string | null;
-  demoLabel?: string;
   sourceUrl?: string | null;
   headingLevel?: 'h2' | 'h3' | 'h4';
-  index?: number | string;
-  category?: string;
 }
 
 const {
@@ -19,72 +15,21 @@ const {
   description,
   stack,
   outcome,
-  demoUrl,
-  demoLabel = 'Demo',
   sourceUrl,
   headingLevel = 'h3',
-  index,
-  category,
 } = Astro.props;
 
 const Heading = headingLevel;
-const formattedIndex = index != null ? String(index).padStart(2, '0') : undefined;
-const categoryLabel = category;
 ---
 
-<article class="relative flex flex-col border-t border-border pt-6">
-  <div class="flex items-center justify-between text-xs">
-    <span class="type-label text-muted">
-      {[formattedIndex, categoryLabel].filter(Boolean).join(' / ')}
-    </span>
-  </div>
-
-  <div class="mt-3">
+<article class="relative grid grid-cols-1 gap-y-4 border-t border-border pt-6 md:grid-cols-[14rem_1fr] md:gap-x-10 md:gap-y-0">
+  <div class="flex flex-col justify-between gap-3">
     <Heading class="text-lg font-semibold tracking-tight text-ink">
       {name}
     </Heading>
-  </div>
 
-  <p class="mt-3 max-w-[60ch] text-sm text-body">
-    {description}
-  </p>
-
-  {(outcome?.length || stack?.length) && (
-    <dl class="mt-6 flex flex-col gap-2 text-xs">
-      {outcome && outcome.length > 0 && (
-        <div class="grid grid-cols-[4.5rem_1fr] sm:grid-cols-[5rem_1fr] items-baseline gap-2">
-          <dt class="type-label text-muted">Outcome</dt>
-          <dd class="text-ink">
-            {outcome.join(' · ')}
-          </dd>
-        </div>
-      )}
-
-      {stack && stack.length > 0 && (
-        <div class="grid grid-cols-[4.5rem_1fr] sm:grid-cols-[5rem_1fr] items-baseline gap-2">
-          <dt class="type-label text-muted">Stack</dt>
-          <dd class="text-body">
-            {stack.join(' · ')}
-          </dd>
-        </div>
-      )}
-    </dl>
-  )}
-
-  {(demoUrl || sourceUrl) && (
-    <div class="mt-auto pt-6 flex items-center gap-5 text-xs">
-      {demoUrl && (
-        <a
-          href={demoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1 rounded-none py-1 text-accent underline-offset-4 hover:underline transition-colors duration-150"
-        >
-          <span>{demoLabel}</span>
-          <Icon name="tabler:external-link" class="h-3.5 w-3.5" aria-hidden="true" />
-        </a>
-      )}
-      {sourceUrl && (
+    {sourceUrl && (
+      <div class="flex flex-wrap items-center gap-4 text-xs">
         <a
           href={sourceUrl}
           target="_blank"
@@ -94,7 +39,35 @@ const categoryLabel = category;
           <span>Source</span>
           <Icon name="tabler:brand-github" class="h-3.5 w-3.5" aria-hidden="true" />
         </a>
-      )}
-    </div>
-  )}
+      </div>
+    )}
+  </div>
+
+  <div class="flex flex-col">
+    <p class="max-w-[62ch] text-sm leading-relaxed text-body">
+      {description}
+    </p>
+
+    {(outcome?.length || stack?.length) && (
+      <dl class="mt-5 flex flex-col gap-2 text-xs">
+        {outcome && outcome.length > 0 && (
+          <div class="grid grid-cols-[4.5rem_1fr] sm:grid-cols-[5rem_1fr] items-baseline gap-2">
+            <dt class="type-label text-muted">Outcome</dt>
+            <dd class="text-ink">
+              {outcome.join(' · ')}
+            </dd>
+          </div>
+        )}
+
+        {stack && stack.length > 0 && (
+          <div class="grid grid-cols-[4.5rem_1fr] sm:grid-cols-[5rem_1fr] items-baseline gap-2">
+            <dt class="type-label text-muted">Stack</dt>
+            <dd class="text-body">
+              {stack.join(' · ')}
+            </dd>
+          </div>
+        )}
+      </dl>
+    )}
+  </div>
 </article>
