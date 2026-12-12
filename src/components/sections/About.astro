@@ -4,16 +4,18 @@ import { site } from '../../data/site.ts';
 
 <section id="about" class="scroll-mt-24 mt-16 sm:mt-24" aria-labelledby="about-heading">
   <div class="flex flex-col gap-2">
-    <h2 id="about-heading" class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{site.aboutSection.title}</h2>
+    <h2 id="about-heading" class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+      {site.aboutSection.title}
+    </h2>
   </div>
 
-  <div class="mt-6 flex max-w-prose flex-col gap-4">
-    <p class="text-base text-body">
+  <div class="mt-6 flex max-w-[62ch] flex-col gap-4 text-base leading-relaxed text-body sm:leading-7">
+    <p>
       {site.bio.summary}
     </p>
     {
       site.bio.about.map((paragraph) => (
-        <p class="text-base text-body">
+        <p>
           {paragraph}
         </p>
       ))
@@ -21,87 +23,94 @@ import { site } from '../../data/site.ts';
   </div>
 
   <p class="mt-7">
-    <a href="#contact" class="text-base font-medium text-accent underline-offset-4 hover:underline transition-colors duration-150">
+    <a
+      href="#contact"
+      class="text-base font-medium text-accent underline-offset-4 hover:underline transition-colors duration-150"
+    >
       {site.aboutSection.emailCta}
     </a>
   </p>
 
-  <div class="mt-16 border-t border-border pt-8" aria-labelledby="education-heading">
-    <h3 id="education-heading" class="text-xl font-semibold tracking-tight text-ink">{site.aboutSection.educationTitle}</h3>
-    <div class="mt-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-      <div>
-        <p class="text-sm font-semibold text-ink">
+  <div class="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 border-t border-border pt-10 sm:mt-16 sm:grid-cols-2 sm:gap-y-12">
+    {/* Education */}
+    <div aria-labelledby="education-heading">
+      <h3 id="education-heading" class="text-lg font-semibold tracking-tight text-ink">
+        {site.aboutSection.educationTitle}
+      </h3>
+      <div class="mt-4 flex flex-col gap-1">
+        <p class="text-sm font-medium text-ink">
           {site.education.degree}
         </p>
-        <p class="mt-0.5 text-xs text-muted">{site.education.school}</p>
-      </div>
-      <p class="text-xs text-muted">{site.education.period}</p>
-    </div>
-  </div>
-
-  <div class="mt-14 sm:mt-16">
-    <div class="grid grid-cols-1 gap-12 sm:grid-cols-2 sm:gap-10">
-      <div>
-        <h3 id="skills-heading" class="text-xl font-semibold tracking-tight text-ink">{site.aboutSection.skillsTitle}</h3>
-        <div class="mt-6 flex flex-col gap-6">
-          {
-            site.skills.map((group) => (
-              <div class="flex flex-col gap-2.5">
-                <span class="type-label text-muted">{group.category}</span>
-                <ul class="flex flex-wrap gap-1.5">
-                  {group.items.map((skill) => (
-                    <li class="rounded-none border border-border-strong bg-transparent px-2 py-0.5 text-xs text-body">
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-
-      <div>
-        <h3 id="interests-heading" class="text-xl font-semibold tracking-tight text-ink">{site.aboutSection.interestsTitle}</h3>
-        <ul class="mt-6 flex flex-col gap-2.5 text-sm text-body sm:gap-3">
-          {
-            site.interests.map((interest) => (
-              <li>{interest}</li>
-            ))
-          }
-        </ul>
+        <p class="text-sm text-body">{site.education.school}</p>
+        <p class="mt-0.5 text-sm text-muted">{site.education.period}</p>
       </div>
     </div>
-  </div>
 
-  <div class="mt-14 sm:mt-16" aria-labelledby="environment-heading">
-    <h3 id="environment-heading" class="text-xl font-semibold tracking-tight text-ink">{site.aboutSection.setupTitle}</h3>
-    <p class="mt-1 text-xs text-muted">{site.aboutSection.setupSubtitle}</p>
+    {/* Setup */}
+    <div aria-labelledby="environment-heading">
+      <h3 id="environment-heading" class="text-lg font-semibold tracking-tight text-ink">
+        {site.aboutSection.setupTitle}
+      </h3>
+      <dl class="mt-4 flex flex-col gap-3">
+        {
+          site.environment.map((group) => (
+            <div class="flex flex-col gap-1">
+              <dt class="type-label text-muted">
+                {group.category}
+              </dt>
+              <dd class="text-sm text-body">
+                {
+                  group.category === 'Linux distribution' ? (
+                    group.items.map((item, idx) => (
+                      <>
+                        <span class:list={['whitespace-nowrap', item.includes('(current)') && 'font-medium text-ink']}>
+                          {item}
+                        </span>
+                        {idx < group.items.length - 1 && ' → '}
+                      </>
+                    ))
+                  ) : (
+                    group.items.join(' · ')
+                  )
+                }
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
 
-    <dl class="mt-6 grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-6">
-      {
-        site.environment.map((group) => (
-          <div class="flex flex-col gap-1">
-            <dt class="type-label text-muted">
-              {group.category}
-            </dt>
-            <dd class="text-sm text-body">
-              {
-                group.category === 'Linux distribution' ? (
-                  group.items.map((item, idx) => (
-                    <>
-                      <span class:list={['whitespace-nowrap', item.includes('(current)') && 'text-ink']}>{item}</span>
-                      {idx < group.items.length - 1 && ' → '}
-                    </>
-                  ))
-                ) : (
-                  group.items.join(' · ')
-                )
-              }
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
+    {/* Skills */}
+    <div aria-labelledby="skills-heading">
+      <h3 id="skills-heading" class="text-lg font-semibold tracking-tight text-ink">
+        {site.aboutSection.skillsTitle}
+      </h3>
+      <dl class="mt-4 flex flex-col gap-4">
+        {
+          site.skills.map((group) => (
+            <div class="flex flex-col gap-1">
+              <dt class="type-label text-muted">{group.category}</dt>
+              <dd class="text-sm leading-relaxed text-body">
+                {group.items.join(' · ')}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    {/* Interests */}
+    <div aria-labelledby="interests-heading">
+      <h3 id="interests-heading" class="text-lg font-semibold tracking-tight text-ink">
+        {site.aboutSection.interestsTitle}
+      </h3>
+      <ul class="mt-4 flex flex-col gap-2.5 text-sm text-body">
+        {
+          site.interests.map((interest) => (
+            <li>{interest}</li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </section>
