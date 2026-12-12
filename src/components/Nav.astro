@@ -5,14 +5,10 @@ import { site } from '../data/site.ts';
 const pathname = Astro.url.pathname.replace(/\/index\.html$/, '') || '/';
 const isHome = pathname === '/';
 
-const links = [
-  ...site.nav.map((link) => ({
-    href: isHome ? link.href : `/${link.href}`,
-    label: link.label,
-    external: false,
-  })),
-  { href: site.resumeUrl, label: 'resume', external: true },
-];
+const links = site.nav.map((link) => ({
+  href: isHome ? link.href : `/${link.href}`,
+  label: link.label,
+}));
 ---
 
 <header id="top" class="sticky top-0 z-40 border-b border-border bg-bg py-4 sm:py-5">
@@ -27,15 +23,10 @@ const links = [
           links.map((link) => (
             <a
               href={link.href}
-              target={link.external ? '_blank' : undefined}
-              rel={link.external ? 'noopener noreferrer' : undefined}
-              data-nav-link={!link.external ? link.label : undefined}
+              data-nav-link={link.label}
               class="inline-flex items-center gap-1 px-2 py-2 underline-offset-4 text-muted hover:text-accent hover:underline transition-colors duration-150"
             >
               <span>{link.label}</span>
-              {link.external && (
-                <Icon name="tabler:arrow-up-right" class="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
-              )}
             </a>
           ))
         }
@@ -79,15 +70,10 @@ const links = [
       links.map((link) => (
         <a
           href={link.href}
-          target={link.external ? '_blank' : undefined}
-          rel={link.external ? 'noopener noreferrer' : undefined}
-          data-nav-link={!link.external ? link.label : undefined}
+          data-nav-link={link.label}
           class="flex items-center justify-between rounded-none px-5 py-3.5 underline-offset-4 text-muted hover:text-accent hover:underline transition-colors duration-150"
         >
           <span>{link.label}</span>
-          {link.external && (
-            <Icon name="tabler:arrow-up-right" class="h-4 w-4 opacity-70" aria-hidden="true" />
-          )}
         </a>
       ))
     }
