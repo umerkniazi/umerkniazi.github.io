@@ -24,7 +24,7 @@ export const site = {
   role: 'Software Engineer & AI Student',
   tagline:
     'I build machine learning projects and software tools, working with real datasets and practical constraints.',
-  email: 'umerkniazi@proton.me',
+  email: 'umer.niazi@proton.me',
   github: 'https://github.com/umerkniazi',
   linkedin: 'https://linkedin.com/in/umerkniazi',
   statusText: 'Open to AI/ML and SWE internships',
