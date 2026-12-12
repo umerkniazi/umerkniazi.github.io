@@ -72,12 +72,8 @@ import { site } from '../../data/site.ts';
         try {
           await navigator.clipboard.writeText(email);
         } catch {
-          const input = document.createElement('input');
-          input.value = email;
-          document.body.appendChild(input);
-          input.select();
-          document.execCommand('copy');
-          document.body.removeChild(input);
+          window.location.href = link.href;
+          return;
         }
 
         const copyIcon = link.querySelector('[data-copy-icon]');
