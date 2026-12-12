@@ -247,27 +247,6 @@ html.light .theme-icon-moon {
   opacity: 1;
 }
 
-.caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1em;
-  background: var(--color-accent);
-  vertical-align: text-bottom;
-  margin-left: 2px;
-  animation: blink 0.9s steps(1) infinite;
-}
-
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -279,13 +258,8 @@ html.light .theme-icon-moon {
   }
 
   .icon-swap,
-  #nav-mobile,
-  .caret {
+  #nav-mobile {
     animation: none !important;
     transition-duration: 0ms !important;
-  }
-
-  .caret {
-    opacity: 0.7;
   }
 }
