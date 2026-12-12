@@ -21,17 +21,16 @@ export interface EnvironmentCategory {
 
 export const site = {
   name: 'Umer Khan Niazi',
-  role: 'Software Engineer & AI Student',
-  tagline:
-    'I build machine learning projects and software tools, working with real datasets and practical constraints.',
+  role: 'AI Undergrad @ UET Lahore',
+  tagline: 'Building backend systems, data pipelines, and ML tools.',
   email: 'umer.niazi@proton.me',
   github: 'https://github.com/umerkniazi',
   linkedin: 'https://linkedin.com/in/umerkniazi',
-  statusText: 'Open to AI/ML and SWE internships',
-  currentFocus: 'Machine learning, software engineering, and terminal tools',
+  statusText: 'Open to SWE and AI/ML internships',
+  currentFocus: 'NLP, Computer Vision, data pipelines, and CLI tools',
   resumeUrl: '/resume.pdf',
   description:
-    'Portfolio of Umer Khan Niazi, a software engineer and AI student at UET Lahore. Machine learning projects, terminal tools, and software experiments.',
+    'Portfolio of Umer Khan Niazi, an AI undergrad at UET Lahore. Data pipelines, machine learning models, and CLI tools.',
 
   socials: [
     { label: 'GitHub', url: 'https://github.com/umerkniazi' },
@@ -52,16 +51,15 @@ export const site = {
 
   projectsSection: {
     title: 'Projects',
-    description:
-      "A selection of open-source projects I've built to explore ideas, solve practical problems, and work with real data.",
+    description: 'Open-source ML pipelines, models, and terminal tools.',
   },
 
   bio: {
     summary:
-      "I am studying Artificial Intelligence at UET Lahore with a strong interest in software engineering and systems. Most of my projects start with a question or a practical problem, whether that means working with a large dataset, building a terminal tool, or training a model. I enjoy machine learning, Linux, open source, and building software that feels solid and complete.",
+      'AI undergrad at UET Lahore building backend systems, data pipelines, and ML tools, with an interest in NLP and Computer Vision. Most of my day-to-day work lives in Python, Linux, and the terminal.',
     about: [
-      "I started programming in Python by writing small automation scripts. Even before writing code, I was always tinkering with hardware, electronics, and home networking. I have always enjoyed taking things apart to understand how they work under the surface and putting them back together.",
-      "Building small games in Unity early on sparked my curiosity about software and eventually led me to machine learning, particularly computer vision and NLP. Outside of computing, I care deeply about wildlife conservation and animal welfare, which directly inspired two of my projects: classifying Himalayan species and predicting shelter outcomes.",
+      'Outside of coursework, I mostly build NLP pipelines, computer vision models, and lightweight CLI tools like wmus. I enjoy working close to the OS on Linux and tinkering with electronics on the side.',
+      'A lot of my ML work is driven by wildlife conservation and animal welfare, which led to building a classifier for Himalayan species and a recall-tuned intake model for shelter animals.',
     ],
   },
 
@@ -111,7 +109,7 @@ export const site = {
   environment: [
     {
       category: 'Linux distribution',
-      items: ['Ubuntu', 'Arch', 'Fedora (current)'],
+      items: ['Fedora'],
     },
     {
       category: 'Desktop environment',
@@ -122,7 +120,7 @@ export const site = {
   contactSection: {
     title: "Let's connect",
     body:
-      "I am currently looking for AI/ML and software engineering internship opportunities. If you have an open role, an interesting project to discuss, or want to collaborate on open source, feel free to reach out.",
+      'Open to SWE and AI/ML internships. Reach out via email if you have an open role or want to collaborate on open-source projects.',
   },
 
   notFound: {
